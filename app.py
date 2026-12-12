@@ -119,6 +119,21 @@ def load_cities():
     return frame
 
 
+# Load all project result files after defining the loaders.
+temp = load(RESULTS / "requirement_A" / "coolest_timeslot_by_city.csv")
+dry = load(RESULTS / "requirement_B" / "consecutive_dry_months_details.csv")
+dry_cities = load(RESULTS / "requirement_B" / "cities_with_consecutive_dry_months.csv")
+travel = load(RESULTS / "industry_analysis" / "best_travel_month_by_city.csv")
+monthly = load(RESULTS / "industry_analysis" / "monthly_city_weather_analysis.csv")
+fill = load(RESULTS / "fill_rate" / "fill_rate_report.csv")
+cleaning = load(RESULTS / "data_cleaning" / "data_cleaning_report.csv")
+optim = load(RESULTS / "optimization" / "optimization_report.csv")
+risk = load(RESULTS / "advanced_insights" / "travel_risk_alerts.csv")
+comfort = load(RESULTS / "advanced_insights" / "weather_comfort_scores.csv")
+best_comfort = load(RESULTS / "advanced_insights" / "best_comfort_month_by_city.csv")
+cities = load_cities()
+
+
 def col(df, *words):
     return next((c for w in words for c in df.columns if w in c.lower()), None)
 
