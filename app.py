@@ -74,18 +74,49 @@ def load(path):
     return pd.read_csv(path) if path.exists() else pd.DataFrame()
 
 
-temp = load(RESULTS / "requirement_A" / "coolest_timeslot_by_city.csv")
-dry = load(RESULTS / "requirement_B" / "consecutive_dry_months_details.csv")
-dry_cities = load(RESULTS / "requirement_B" / "cities_with_consecutive_dry_months.csv")
-travel = load(RESULTS / "industry_analysis" / "best_travel_month_by_city.csv")
-monthly = load(RESULTS / "industry_analysis" / "monthly_city_weather_analysis.csv")
-fill = load(RESULTS / "fill_rate" / "fill_rate_report.csv")
-cleaning = load(RESULTS / "data_cleaning" / "data_cleaning_report.csv")
-optim = load(RESULTS / "optimization" / "optimization_report.csv")
-risk = load(RESULTS / "advanced_insights" / "travel_risk_alerts.csv")
-comfort = load(RESULTS / "advanced_insights" / "weather_comfort_scores.csv")
-best_comfort = load(RESULTS / "advanced_insights" / "best_comfort_month_by_city.csv")
-cities = load(BASE / "data" / "raw" / "cities.csv")
+def load_cities():
+    """Load city coordinates from CSV, including pipe-delimited/table exports."""
+    candidates = [BASE / "data" / "raw" / "cities.csv", BASE / "cities.csv"]
+    path = next((p for p in candidates if p.exists()), None)
+    if path is None:
+        return pd.DataFrame()
+
+    try:
+        frame = pd.read_csv(path, skipinitialspace=True)
+        if len(frame.columns) == 1 and "|" in str(frame.columns[0]):
+            frame = pd.read_csv(path, sep="|", engine="python", skipinitialspace=True)
+    except Exception:
+        frame = pd.read_csv(path, sep="|", engine="python", skipinitialspace=True)
+
+    def clean_header(value):
+        return str(value).replace("\\ufeff", "").strip().strip("|").strip().lower().replace(" ", "_")
+
+    frame.columns = [clean_header(c) for c in frame.columns]
+    aliases = {
+        "city": ("city", "city_name", "name"),
+        "latitude": ("latitude", "lat"),
+        "longitude": ("longitude", "lon", "lng", "long"),
+    }
+    rename = {}
+    for target, choices in aliases.items():
+        found = next((c for c in frame.columns if c in choices), None)
+        if found:
+            rename[found] = target
+    frame = frame.rename(columns=rename)
+
+    required = {"city", "latitude", "longitude"}
+    if required <= set(frame.columns):
+        frame["city"] = frame["city"].astype(str).str.strip().str.strip("|")
+        frame["latitude"] = pd.to_numeric(frame["latitude"], errors="coerce")
+        frame["longitude"] = pd.to_numeric(frame["longitude"], errors="coerce")
+        frame = frame.dropna(subset=["city", "latitude", "longitude"])
+        frame = frame[
+            frame["city"].str.lower().ne("city")
+            & frame["city"].str.len().gt(0)
+            & frame["latitude"].between(-90, 90)
+            & frame["longitude"].between(-180, 180)
+        ]
+    return frame
 
 
 def col(df, *words):
@@ -171,17 +202,26 @@ def banner(icon, title, text):
 
 # ---------- charts ----------
 def city_map():
-    lat, lon = col(cities, "latitude", "lat"), col(cities, "longitude", "lon", "lng")
-    name = col(cities, "city_name", "city", "name")
-    if not (lat and lon and name):
-        st.info("The map needs city, latitude and longitude columns in data/raw/cities.csv")
+    required = {"city", "latitude", "longitude"}
+    if cities.empty or not required <= set(cities.columns):
+        st.info(
+            "City coordinates could not be loaded. Check that data/raw/cities.csv "
+            "contains city, latitude and longitude columns."
+        )
+        if not cities.empty:
+            st.caption("Columns detected: " + ", ".join(map(str, cities.columns)))
         return
+
+    pts = cities.dropna(subset=["latitude", "longitude"]).copy()
+    if pts.empty:
+        st.warning("No valid latitude/longitude coordinates were found.")
+        return
+
     globe = st.toggle("Rotating globe", key="globe")
-    pts = cities.dropna(subset=[lat, lon])
     fig = go.Figure([
-        go.Scattergeo(lat=pts[lat], lon=pts[lon], hoverinfo="skip",
+        go.Scattergeo(lat=pts["latitude"], lon=pts["longitude"], hoverinfo="skip",
                       marker=dict(size=14, color=CYAN, opacity=.2)),
-        go.Scattergeo(lat=pts[lat], lon=pts[lon], text=pts[name].astype(str),
+        go.Scattergeo(lat=pts["latitude"], lon=pts["longitude"], text=pts["city"].astype(str),
                       hovertemplate="<b>%{text}</b><br>%{lat:.2f}, %{lon:.2f}<extra></extra>",
                       marker=dict(size=6, color=CYAN, line=dict(width=1, color="white")))])
     fig.update_geos(bgcolor="rgba(0,0,0,0)", showland=True, landcolor="#14284f",
@@ -200,6 +240,7 @@ background:conic-gradient(#35e6ff55,transparent 70deg),repeating-radial-gradient
               "<script>const g=document.querySelector('.plotly-graph-div');let t=0;"
               "setInterval(()=>{t+=.35;Plotly.restyle(g,{'marker.size':13+6*Math.sin(t)},[0])},200);" + spin + "</script>",
               height=475)
+
 
 
 def temperature(full=True):
