@@ -3,7 +3,6 @@ from html import escape
 from pathlib import Path
 
 import pandas as pd
-import re
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
@@ -76,67 +75,56 @@ def load(path):
 
 
 def load_cities():
-    """Load city coordinates from normal CSV or a Markdown pipe-table export."""
-    from io import StringIO
-
+    """Load city coordinates from CSV, including pipe-delimited/table exports."""
     candidates = [BASE / "data" / "raw" / "cities.csv", BASE / "cities.csv"]
     path = next((p for p in candidates if p.exists()), None)
     if path is None:
-        return pd.DataFrame(columns=["city", "latitude", "longitude"])
+        return pd.DataFrame()
 
-    raw = path.read_text(encoding="utf-8-sig", errors="replace").strip()
-    if not raw:
-        return pd.DataFrame(columns=["city", "latitude", "longitude"])
-
-    # Markdown tables contain leading/trailing pipes and a separator row.
-    lines = [line.strip() for line in raw.splitlines() if line.strip()]
-    pipe_table = lines and "|" in lines[0]
-    if pipe_table:
-        cleaned_lines = []
-        for line in lines:
-            line = line.strip().strip("|")
-            # Skip Markdown separator rows such as | --- | ---: |
-            cells = [cell.strip() for cell in line.split("|")]
-            if cells and all(re.fullmatch(r":?-{2,}:?", cell or "-") for cell in cells):
-                continue
-            cleaned_lines.append(",".join('"' + cell.replace('"', '""') + '"' for cell in cells))
-        frame = pd.read_csv(StringIO("\n".join(cleaned_lines)), skipinitialspace=True)
-    else:
-        frame = pd.read_csv(path, skipinitialspace=True, encoding="utf-8-sig")
+    try:
+        # The supplied cities file is tab-separated (TSV), although its
+        # filename ends in .csv. Detect the delimiter from the header.
+        with path.open("r", encoding="utf-8-sig", newline="") as handle:
+            first_line = handle.readline()
+        if "\t" in first_line:
+            delimiter = "\t"
+        elif "|" in first_line:
+            delimiter = "|"
+        else:
+            delimiter = ","
+        frame = pd.read_csv(path, sep=delimiter, engine="python", skipinitialspace=True)
+    except Exception:
+        return pd.DataFrame()
 
     def clean_header(value):
-        value = str(value).replace("\ufeff", "").strip().strip("|").strip().lower()
-        return re.sub(r"[^a-z0-9]+", "_", value).strip("_")
+        return str(value).replace("\\ufeff", "").strip().strip("|").strip().lower().replace(" ", "_")
 
     frame.columns = [clean_header(c) for c in frame.columns]
     aliases = {
-        "city": {"city", "city_name", "name"},
-        "latitude": {"latitude", "lat"},
-        "longitude": {"longitude", "lon", "lng", "long"},
+        "city": ("city", "city_name", "name"),
+        "latitude": ("latitude", "lat"),
+        "longitude": ("longitude", "lon", "lng", "long"),
     }
     rename = {}
     for target, choices in aliases.items():
         found = next((c for c in frame.columns if c in choices), None)
-        if found is not None:
+        if found:
             rename[found] = target
     frame = frame.rename(columns=rename)
 
     required = {"city", "latitude", "longitude"}
-    if not required.issubset(frame.columns):
-        return pd.DataFrame(columns=["city", "latitude", "longitude"])
-
-    frame = frame[["city", "latitude", "longitude"]].copy()
-    frame["city"] = frame["city"].astype(str).str.strip().str.strip("|")
-    frame["latitude"] = pd.to_numeric(frame["latitude"], errors="coerce")
-    frame["longitude"] = pd.to_numeric(frame["longitude"], errors="coerce")
-    frame = frame.dropna(subset=["latitude", "longitude"])
-    frame = frame[
-        frame["city"].str.lower().ne("city")
-        & frame["city"].str.len().gt(0)
-        & frame["latitude"].between(-90, 90)
-        & frame["longitude"].between(-180, 180)
-    ]
-    return frame.reset_index(drop=True)
+    if required <= set(frame.columns):
+        frame["city"] = frame["city"].astype(str).str.strip().str.strip("|")
+        frame["latitude"] = pd.to_numeric(frame["latitude"], errors="coerce")
+        frame["longitude"] = pd.to_numeric(frame["longitude"], errors="coerce")
+        frame = frame.dropna(subset=["city", "latitude", "longitude"])
+        frame = frame[
+            frame["city"].str.lower().ne("city")
+            & frame["city"].str.len().gt(0)
+            & frame["latitude"].between(-90, 90)
+            & frame["longitude"].between(-180, 180)
+        ]
+    return frame
 
 
 # Load all project result files after defining the loaders.
