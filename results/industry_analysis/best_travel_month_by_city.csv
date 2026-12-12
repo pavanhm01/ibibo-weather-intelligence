@@ -1,0 +1,101 @@
+City,Recommended Month,Average Temperature (C),Average Monthly Rainfall (mm),Years Available,Recommendation Basis
+Abu Dhabi,December,21.75,2.44,10,Comfortable temperature
+Amsterdam,July,18.09,84.41,10,Comfortable temperature
+Athens,August,28.28,3.63,10,Comfortable temperature
+Atlanta,September,23.41,72.6,10,Comfortable temperature
+Auckland,February,20.05,68.67,10,Comfortable temperature
+Austin,July,28.3,69.29,10,Comfortable temperature
+Bangkok,December,25.87,13.89,10,Comfortable temperature
+Barcelona,July,24.74,28.22,10,Comfortable temperature
+Beijing,May,21.65,24.37,10,Comfortable temperature
+Berlin,July,18.22,71.33,10,Comfortable temperature
+Bilbao,August,20.41,49.33,10,Comfortable temperature
+Birmingham,July,16.62,64.91,10,Closest available temperature to preferred range
+Bogota,March,13.79,144.49,10,Closest available temperature to preferred range
+Boston,October,21.39,52.85,10,Comfortable temperature
+Brisbane,September,18.48,36.91,10,Comfortable temperature
+Brussels,July,19.05,61.43,10,Comfortable temperature
+Bucharest,August,24.39,35.38,10,Comfortable temperature
+Budapest,August,22.67,53.76,10,Comfortable temperature
+Buenos Aires,March,20.73,82.62,10,Comfortable temperature
+Busan,June,20.4,139.44,10,Comfortable temperature
+Calgary,July,17.07,64.26,10,Closest available temperature to preferred range
+Charlotte,June,25.33,81.08,10,Comfortable temperature
+Chicago,September,19.51,84.85,10,Comfortable temperature
+City of Baltimore,August,24.23,110.16,10,Comfortable temperature
+City of London,July,18.14,59.25,10,Comfortable temperature
+Cologne,July,19.64,83.12,10,Comfortable temperature
+Copenhagen,July,17.98,67.54,10,Closest available temperature to preferred range
+Dallas,September,23.21,85.24,10,Comfortable temperature
+Denver,June,24.96,69.92,10,Comfortable temperature
+Doha,October,29.98,0.61,10,Comfortable temperature
+Dubai,October,29.88,1.67,10,Comfortable temperature
+Dublin,July,16.09,65.12,10,Closest available temperature to preferred range
+Dusseldorf,July,19.69,81.93,10,Comfortable temperature
+Frankfurt,June,18.59,59.84,10,Comfortable temperature
+Glasgow,July,14.84,112.44,10,Closest available temperature to preferred range
+Gothenburg,July,17.65,88.46,10,Closest available temperature to preferred range
+Hamburg,July,18.79,74.64,10,Comfortable temperature
+Hanoi,February,18.14,21.52,10,Comfortable temperature
+Helsinki,July,18.02,68.93,10,Comfortable temperature
+Hong Kong,November,21.59,50.94,10,Comfortable temperature
+Houston,September,21.51,71.39,10,Comfortable temperature
+Istanbul,August,25.22,17.72,10,Comfortable temperature
+Krakow,June,18.24,81.95,10,Comfortable temperature
+Kuwait City,October,29.3,0.95,10,Comfortable temperature
+Las Vegas,June,21.25,14.49,10,Comfortable temperature
+Leeds,July,16.4,74.66,10,Closest available temperature to preferred range
+Lisbon,July,21.6,2.27,10,Comfortable temperature
+Liverpool,July,16.29,94.51,10,Closest available temperature to preferred range
+Los Angeles,June,21.07,0.94,10,Comfortable temperature
+Lyon,September,18.03,61.2,10,Comfortable temperature
+Madrid,July,26.57,7.59,10,Comfortable temperature
+Manchester,July,16.15,91.63,10,Closest available temperature to preferred range
+Melbourne,March,18.83,42.23,10,Comfortable temperature
+Mexico City,April,18.36,26.43,10,Comfortable temperature
+Miami,February,21.53,44.07,10,Comfortable temperature
+Milan,July,23.96,87.13,10,Comfortable temperature
+Minneapolis,September,22.56,61.4,10,Comfortable temperature
+Minsk,August,18.47,71.89,10,Comfortable temperature
+Montreal,July,22.17,80.74,10,Comfortable temperature
+Munich,August,18.6,98.24,10,Comfortable temperature
+Muscat,October,29.68,2.22,10,Comfortable temperature
+Nagoya,May,18.11,146.89,10,Comfortable temperature
+Naples,August,25.54,13.0,10,Comfortable temperature
+Nashville,September,25.61,50.72,10,Comfortable temperature
+New Orleans,October,22.18,74.39,10,Comfortable temperature
+New York City,September,20.21,91.01,10,Comfortable temperature
+Orlando,November,19.65,38.77,10,Comfortable temperature
+Osaka,August,23.22,251.11,10,Comfortable temperature
+Oslo,July,18.13,93.58,10,Comfortable temperature
+Ottawa,July,21.79,81.17,10,Comfortable temperature
+Paris,July,20.35,52.64,10,Comfortable temperature
+Philadelphia,September,25.25,75.1,10,Comfortable temperature
+Portland,September,22.39,88.81,10,Comfortable temperature
+Prague,June,18.89,61.28,10,Comfortable temperature
+Rio de Janeiro,August,20.8,39.65,10,Comfortable temperature
+Riyadh,October,27.99,0.64,10,Comfortable temperature
+Rome,August,25.93,16.47,10,Comfortable temperature
+Rotterdam,July,18.41,82.85,10,Comfortable temperature
+San Diego,July,29.47,37.78,10,Comfortable temperature
+San Francisco,September,17.18,2.7,10,Closest available temperature to preferred range
+San Jose,August,20.3,0.23,10,Comfortable temperature
+Santiago,March,20.26,2.42,10,Comfortable temperature
+Sapporo,July,20.54,126.01,10,Comfortable temperature
+Seattle,July,18.6,20.35,10,Comfortable temperature
+Seoul,June,22.14,86.4,10,Comfortable temperature
+Shanghai,October,18.85,69.86,10,Comfortable temperature
+Singapore,February,26.49,125.67,10,Comfortable temperature
+Stockholm,July,18.22,55.27,10,Comfortable temperature
+Sydney,December,21.34,53.04,10,Comfortable temperature
+São Paulo,April,20.3,67.85,10,Comfortable temperature
+Taipei,April,20.44,138.85,10,Comfortable temperature
+Tel Aviv,July,26.66,0.24,10,Comfortable temperature
+Tokyo,May,18.36,116.67,10,Comfortable temperature
+Toronto,August,21.18,61.21,10,Comfortable temperature
+Valencia,July,26.08,5.55,10,Comfortable temperature
+Vancouver,July,18.24,27.7,10,Comfortable temperature
+Vienna,August,21.63,57.47,10,Comfortable temperature
+Warsaw,June,18.51,66.4,10,Comfortable temperature
+Washington,September,24.24,72.64,10,Comfortable temperature
+Zurich,August,19.6,117.77,10,Comfortable temperature

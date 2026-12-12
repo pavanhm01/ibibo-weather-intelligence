@@ -1,0 +1,11 @@
+Optimization Metric,Result
+Original Dataset Columns,44
+Selected Columns,4
+Column Reduction,40 columns avoided
+Total Input Records,8764800
+Aggregated Output Rows,1200
+Shuffle Partitions,8
+Adaptive Query Execution,Enabled
+Execution Time (seconds),11.9
+Processing Strategy,Column pruning and early aggregation
+Data Collection Strategy,Aggregated results only
